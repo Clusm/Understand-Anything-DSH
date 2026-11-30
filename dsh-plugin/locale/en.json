@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Understand Anything",
+    "description": "Turn any codebase into an interactive knowledge graph. Nine understand-* skills cover full architecture analysis, chat over the graph, the visual dashboard, change-impact analysis, single-file deep dives, onboarding guides, business-domain extraction and LLM-wiki analysis. DeepSeek Harness port.",
+    "detail": "docs/DETAIL.md"
+  }
+}

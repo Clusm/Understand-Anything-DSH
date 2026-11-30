@@ -5,6 +5,10 @@
   "type": "module",
   "main": "index.mjs",
   "files": [
+    "icon.svg",
+    "locale/*.json",
+    "docs/DETAIL.md",
+    "docs/DETAIL.zh.md",
     "index.mjs",
     "skills.mjs",
     "skills/",
@@ -19,6 +23,11 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.2-rc.5+": "compatible"
+      }
     }
   },
   "scripts": {
@@ -44,5 +53,6 @@
     "codebase-analysis",
     "skill"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "icon": "icon.svg"
 }

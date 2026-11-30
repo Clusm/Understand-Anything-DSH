@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Understand Anything — knowledge graph">
+  <defs>
+    <linearGradient id="ua-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111a2e"/>
+      <stop offset="55%" stop-color="#0d1424"/>
+      <stop offset="100%" stop-color="#080d18"/>
+    </linearGradient>
+    <linearGradient id="ua-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <radialGradient id="ua-core" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </radialGradient>
+    <radialGradient id="ua-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="28" y="28" width="968" height="968" rx="212" fill="url(#ua-bg)"/>
+  <rect x="28" y="28" width="968" height="968" rx="212" fill="none" stroke="#1e3a5f" stroke-width="4"/>
+
+  <circle cx="512" cy="484" r="300" fill="url(#ua-halo)"/>
+
+  <g stroke="url(#ua-edge)" stroke-width="22" stroke-linecap="round" opacity="0.92" fill="none">
+    <path d="M512 484 L292 300"/>
+    <path d="M512 484 L748 314"/>
+    <path d="M512 484 L318 738"/>
+    <path d="M512 484 L726 716"/>
+    <path d="M292 300 L748 314"/>
+    <path d="M318 738 L726 716"/>
+  </g>
+
+  <g fill="url(#ua-edge)">
+    <circle cx="292" cy="300" r="46"/>
+    <circle cx="748" cy="314" r="46"/>
+    <circle cx="318" cy="738" r="46"/>
+    <circle cx="726" cy="716" r="46"/>
+  </g>
+
+  <circle cx="512" cy="484" r="104" fill="url(#ua-core)"/>
+  <circle cx="512" cy="484" r="104" fill="none" stroke="#7dd3fc" stroke-width="8"/>
+  <circle cx="512" cy="484" r="40" fill="#0b1220" opacity="0.9"/>
+</svg>

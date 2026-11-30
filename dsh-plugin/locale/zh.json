@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "理解一切 · Understand Anything",
+    "description": "把任意代码库变成可交互的知识图谱：九个 understand-* 技能覆盖全量架构分析、对话问答、Dashboard 可视化、改动影响面、单文件深挖、新人 onboard、业务域抽取与 LLM wiki 分析。DeepSeek Harness 移植版。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
