@@ -26,7 +26,8 @@
     "setup": "node scripts/setup-engine.mjs",
     "install:profile": "node scripts/install-into-profile.mjs",
     "test": "node test/apply.smoke.mjs",
-    "check": "node --check index.mjs && node --check skills.mjs && node --check scripts/build-skills.mjs && node --check scripts/setup-engine.mjs && node --check scripts/ua-env.mjs && node --check scripts/install-into-profile.mjs && node --check test/apply.smoke.mjs"
+    "check": "node --check index.mjs && node --check skills.mjs && node --check scripts/build-skills.mjs && node --check scripts/setup-engine.mjs && node --check scripts/ua-env.mjs && node --check scripts/install-into-profile.mjs && node --check test/apply.smoke.mjs && node --check scripts/selftest.mjs",
+    "selftest": "node scripts/selftest.mjs"
   },
   "peerDependencies": {
     "@deepseek-ai/dsh-skill-filesystem": ">=0.1.2-0"

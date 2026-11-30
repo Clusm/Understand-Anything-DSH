@@ -70,8 +70,14 @@ It is idempotent and safe to re-run.
 ```bash
 node dsh-plugin/scripts/setup-engine.mjs        # resolved paths
 node dsh-plugin/scripts/ua-env.mjs              # the exports the skills use
+node dsh-plugin/scripts/selftest.mjs            # end-to-end: scan → batch → parse
 node dsh-plugin/test/apply.smoke.mjs            # 8 bundle-level checks
 ```
+
+`selftest.mjs` is the one to run when something feels wrong. It builds a throwaway
+fixture with JavaScript, TypeScript and Python, drives the three deterministic
+engine steps exactly as the skill does, and asserts the parsers recovered
+`a`, `Alpha`, `b`, `helper` and `Gamma`. No model calls, no tokens, ~2 seconds.
 
 In a DSH session the skill catalog should list `understand`, `understand-chat`,
 `understand-dashboard`, `understand-diff`, `understand-domain`,

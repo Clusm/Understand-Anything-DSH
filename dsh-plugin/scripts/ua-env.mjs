@@ -44,11 +44,13 @@ function resolveNode() {
 
   if (process.env.UA_NODE && isExe(process.env.UA_NODE)) return process.env.UA_NODE;
 
-  const runtimes = join(dirname(dirname(dirname(process.env.HOME ?? '~'))), '.dsh', 'dsh-runtimes');
-  const dshHome = process.env.DSH_HOME ?? process.env.HOME;
-  const roots = [dshHome ? join(dshHome, '.dsh', 'dsh-runtimes') : null, runtimes].filter(Boolean);
+  // DSH_HOME already points at the .dsh directory; HOME still needs the suffix.
+  const runtimesRoots = [];
+  if (process.env.DSH_HOME) runtimesRoots.push(join(process.env.DSH_HOME, 'dsh-runtimes'));
+  const home = process.env.HOME ?? process.env.USERPROFILE;
+  if (home) runtimesRoots.push(join(home, '.dsh', 'dsh-runtimes'));
 
-  for (const root of roots) {
+  for (const root of runtimesRoots) {
     if (!existsSync(root)) continue;
     for (const runtime of readdirSync(root)) {
       for (const candidate of [
