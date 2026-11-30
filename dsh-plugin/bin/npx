@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# npx shim for DSH.
+#
+# DSH's bundled Node runtime ships node.exe only — there is no npm and no npx.
+# The skills use `npx` in two different ways, so a single mapping is wrong:
+#
+#   npx --yes "<tarball-url>" <dir>     → fetch and run a package:  pnpm dlx
+#   npx vite --host 127.0.0.1           → run a local binary:       pnpm exec
+#
+# Rule: if ./node_modules/.bin/<name> exists, run the local binary the way npx
+# would; otherwise fetch the package with pnpm dlx.
+set -euo pipefail
+
+here="$(cd "$(dirname "$0")" && pwd -P)"
+
+# npx's interactive flags have no pnpm equivalent (pnpm never prompts).
+args=()
+for arg in "$@"; do
+  case "$arg" in
+    --yes|-y|--no-install) ;;
+    *) args+=("$arg") ;;
+  esac
+done
+
+if [ "${#args[@]}" -eq 0 ]; then
+  echo "dsh-ua npx shim: no command given" >&2
+  exit 2
+fi
+
+cmd="${args[0]}"
+
+if [ -x "./node_modules/.bin/$cmd" ]; then
+  exec "$here/pnpm" exec "${args[@]}"
+fi
+
+exec "$here/pnpm" dlx "${args[@]}"

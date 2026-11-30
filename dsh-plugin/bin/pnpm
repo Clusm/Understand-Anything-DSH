@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# pnpm shim for DSH.
+# DSH bundles pnpm as a .mjs entry point and does not expose it on PATH.
+set -euo pipefail
+
+here="$(cd "$(dirname "$0")" && pwd -P)"
+NODE="$here/node"
+
+if [ -n "${UA_PNPM:-}" ] && [ -f "${UA_PNPM}" ]; then
+  exec "$NODE" "$UA_PNPM" "$@"
+fi
+
+for c in "$HOME"/.dsh/dsh-runtimes/*/dependencies/pnpm/bin/pnpm.mjs; do
+  if [ -f "$c" ]; then
+    exec "$NODE" "$c" "$@"
+  fi
+done
+
+if p=$(command -v pnpm 2>/dev/null); then
+  exec "$p" "$@"
+fi
+
+echo "dsh-ua: cannot locate pnpm. Set UA_PNPM to a pnpm entry point (.mjs or binary)." >&2
+exit 127

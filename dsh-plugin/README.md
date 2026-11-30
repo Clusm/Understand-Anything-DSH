@@ -84,10 +84,10 @@ Three problems had to be solved; each is handled in one place.
 
 ### 1. Runtime discovery — `bin/` + `scripts/ua-env.mjs`
 
-DSH ships node and Python **but does not put them on PATH**, and on Windows the
-`python3` that *is* on PATH is a Microsoft Store stub that silently prints
-nothing. `bin/node` and `bin/python3` resolve the real interpreters; each skill
-bootstraps with:
+DSH ships node and Python **but does not put them on PATH**; its Node build has
+**no npm and no npx**; and on Windows the `python3` that *is* on PATH is a
+Microsoft Store stub that silently prints nothing. `bin/` therefore shims
+`node`, `python`, `python3`, `pnpm` and `npx`, and each skill bootstraps with:
 
 ```bash
 export UA_ROOT="$(cd "<SKILL_DIR>/../.." && pwd -P)"
@@ -95,8 +95,16 @@ export PATH="$UA_ROOT/bin:$PATH"
 eval "$(node "$UA_ROOT/scripts/ua-env.mjs")"
 ```
 
-`ua-env.mjs` exports `UA_PLUGIN_ROOT` / `CLAUDE_PLUGIN_ROOT`, which satisfies the
-upstream skills' own plugin-root probing **without editing that logic**.
+`ua-env.mjs` exports `UA_NODE`, `UA_PLUGIN_ROOT` and `CLAUDE_PLUGIN_ROOT` (which
+satisfies the upstream skills' own plugin-root probing **without editing that
+logic**) plus `NODE_PATH`. It also prepends the real `node.exe` directory,
+because `bin/node` is a bash script and cmd.exe cannot execute it — anything
+pnpm spawns through cmd (lifecycle scripts, `node_modules/.bin/*.cmd`) needs a
+genuine `node.exe` reachable by name.
+
+`bin/npx` maps to `pnpm exec` when the command exists in `./node_modules/.bin`
+(so `npx vite` uses the local dashboard install) and to `pnpm dlx` otherwise
+(so `npx --yes <viewer.tgz>` fetches and runs the release viewer).
 
 ### 2. The core package is not on npm
 

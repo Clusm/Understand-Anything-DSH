@@ -8,10 +8,15 @@
  * so this script is the single place that knows where the engine lives and how
  * the upstream (Claude-shaped) root detection should be satisfied.
  *
+ * It also puts the *real* node directory on PATH. That matters on Windows: our
+ * bin/node is a bash script, which cmd.exe cannot execute, so anything that
+ * spawns through cmd (pnpm lifecycle scripts, node_modules/.bin/*.cmd) still
+ * needs a genuine node.exe reachable by name.
+ *
  * Prints nothing but exports; safe to eval. Never writes anything.
  */
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, delimiter } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,6 +28,47 @@ const engineFile = join(pkgRoot, '.engine.json');
 const q = (value) => `'${String(value).replaceAll("'", `'\\''`)}'`;
 
 const lines = [`export UA_ROOT=${q(pkgRoot)}`];
+
+/**
+ * Find a real node executable: explicit override, then DSH's bundled runtimes,
+ * then the node running this script.
+ */
+function resolveNode() {
+  const isExe = (path) => {
+    try {
+      return statSync(path).isFile();
+    } catch {
+      return false;
+    }
+  };
+
+  if (process.env.UA_NODE && isExe(process.env.UA_NODE)) return process.env.UA_NODE;
+
+  const runtimes = join(dirname(dirname(dirname(process.env.HOME ?? '~'))), '.dsh', 'dsh-runtimes');
+  const dshHome = process.env.DSH_HOME ?? process.env.HOME;
+  const roots = [dshHome ? join(dshHome, '.dsh', 'dsh-runtimes') : null, runtimes].filter(Boolean);
+
+  for (const root of roots) {
+    if (!existsSync(root)) continue;
+    for (const runtime of readdirSync(root)) {
+      for (const candidate of [
+        join(root, runtime, 'dependencies', 'node', 'bin', 'node.exe'),
+        join(root, runtime, 'dependencies', 'node', 'bin', 'node'),
+      ]) {
+        if (isExe(candidate)) return candidate;
+      }
+    }
+  }
+
+  return process.execPath;
+}
+
+const nodeExe = resolveNode();
+if (nodeExe) {
+  lines.push(`export UA_NODE=${q(nodeExe)}`);
+  // Prepended so cmd.exe-spawned children resolve a real node.exe.
+  lines.push(`export PATH=${q(dirname(nodeExe))}:"$PATH"`);
+}
 
 let engine = null;
 if (existsSync(engineFile)) {

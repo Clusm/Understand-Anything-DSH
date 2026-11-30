@@ -15,11 +15,15 @@ This skill was written for Claude Code. In DSH, apply these three substitutions.
    ```
 
    `<SKILL_DIR>` is the base directory DSH reports when this skill loads.
-   `bin/node` and `bin/python3` shim DSH's bundled runtimes (on Windows the
-   `python3` on PATH is an unusable Store stub). `ua-env.mjs` exports
-   `UA_PLUGIN_ROOT` / `CLAUDE_PLUGIN_ROOT` / `NODE_PATH` so this skill's own
-   plugin-root detection and its `@understand-anything/core` imports work
-   unchanged. If `UA_PLUGIN_ROOT` is empty, run `node "$UA_ROOT/scripts/setup-engine.mjs"` first.
+   `bin/` shims `node`, `python`, `python3`, `pnpm` and `npx` to DSH's bundled
+   runtimes — DSH exposes none of them on PATH, its Node build ships no npm/npx,
+   and on Windows the `python3` that *is* on PATH is an unusable Store stub.
+   `ua-env.mjs` then exports `UA_NODE`, `UA_PLUGIN_ROOT`, `CLAUDE_PLUGIN_ROOT`
+   and `NODE_PATH`, and prepends the real node directory so cmd.exe-spawned
+   children (pnpm lifecycle scripts, `node_modules/.bin/*.cmd`) still work. That
+   keeps this skill's own plugin-root detection and its
+   `@understand-anything/core` imports running unchanged.
+   If `UA_PLUGIN_ROOT` is empty, run `node "$UA_ROOT/scripts/setup-engine.mjs"` first.
 
 2. **`$ARGUMENTS` is not substituted.** Parse the flags documented below out of
    the user's request text yourself.
