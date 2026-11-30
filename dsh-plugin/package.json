@@ -1,0 +1,43 @@
+{
+  "name": "dsh-plugin-understand-anything",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness port of Understand-Anything: mounts the understand-anything skill suite (codebase knowledge graph, chat, dashboard, diff impact, onboarding, domain and knowledge-base analysis) through an isolated skill provider, with runtime shims that resolve DSH's bundled node and python.",
+  "type": "module",
+  "main": "index.mjs",
+  "files": [
+    "index.mjs",
+    "skills.mjs",
+    "skills/",
+    "agents/",
+    "bin/",
+    "scripts/",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build:skills": "node scripts/build-skills.mjs",
+    "setup": "node scripts/setup-engine.mjs",
+    "check": "node --check index.mjs && node --check skills.mjs && node --check scripts/build-skills.mjs && node --check scripts/setup-engine.mjs && node --check scripts/ua-env.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-skill-filesystem": ">=0.1.2-0"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "understand-anything",
+    "knowledge-graph",
+    "codebase-analysis",
+    "skill"
+  ],
+  "license": "MIT"
+}

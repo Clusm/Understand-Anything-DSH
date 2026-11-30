@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# node shim for DSH: prefer UA_NODE, else DSH's bundled runtime, else PATH.
+set -euo pipefail
+
+if [ -n "${UA_NODE:-}" ] && [ -x "${UA_NODE}" ]; then
+  exec "${UA_NODE}" "$@"
+fi
+
+for c in "$HOME"/.dsh/dsh-runtimes/*/dependencies/node/bin/node.exe \
+         "$HOME"/.dsh/dsh-runtimes/*/dependencies/node/bin/node; do
+  if [ -x "$c" ]; then
+    exec "$c" "$@"
+  fi
+done
+
+if p=$(command -v node 2>/dev/null); then
+  exec "$p" "$@"
+fi
+
+echo "dsh-ua: cannot locate node. Set UA_NODE to an absolute node executable." >&2
+exit 127

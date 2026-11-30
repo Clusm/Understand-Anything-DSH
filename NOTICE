@@ -1,0 +1,27 @@
+Understand-Anything
+===================
+
+Copyright (c) Yuxiang Lin and Infinite Universe, Inc.
+Licensed under the MIT License (see LICENSE).
+
+This repository is a FORK of
+  https://github.com/Egonex-AI/Understand-Anything
+
+Upstream project: Understand-Anything v2.9.8
+Upstream copyright remains with the original authors and is retained in full.
+
+Changes in this fork
+--------------------
+The fork adds a DeepSeek Harness (DSH) port under dsh-plugin/:
+
+  - dsh-plugin/            DSH plugin package (npm bundle + skill provider)
+  - dsh-plugin/bin/        shims resolving DSH's bundled node and python
+  - dsh-plugin/scripts/    engine setup + skill generation from upstream
+  - DSH-ADAPTATION.md      description of the port
+  - README.md              fork notice prepended to the upstream README
+
+Files outside dsh-plugin/, DSH-ADAPTATION.md and the README notice are
+unmodified upstream content.
+
+Both the upstream work and the DSH adapter in this fork are distributed under
+the MIT License, on an "AS IS" basis, without warranty of any kind.

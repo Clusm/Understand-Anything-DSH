@@ -1,0 +1,15 @@
+# Understand-Anything — skill-only plugin for DeepSeek Harness.
+#
+# Mounted as an isolated plugin group so a fault in the skill provider cannot
+# take down the host session. The plugin registers no model tools and no client
+# modules: its whole surface is the bundled skill suite, served by an isolated
+# @deepseek-ai/dsh-skill-filesystem provider (see skills.mjs).
+- insert:
+    - id: understand-anything
+      name: '@deepseek-ai/cordis-plugin-group'
+      group: true
+      isolate:
+        understandAnything: true
+      config:
+        - id: understand-anything-runtime
+          name: 'dsh-plugin-understand-anything'

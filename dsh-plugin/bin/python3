@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# python3 shim for DSH.
+# Why this exists: on Windows, C:\...\WindowsApps\python3.exe is a Microsoft Store
+# stub that silently prints nothing, so `command -v python3` succeeds while the
+# interpreter does not work. Prefer an explicit real interpreter instead.
+set -euo pipefail
+
+if [ -n "${UA_PYTHON:-}" ] && [ -x "${UA_PYTHON}" ]; then
+  exec "${UA_PYTHON}" "$@"
+fi
+
+for c in "$HOME"/.dsh/dsh-runtimes/*/dependencies/python/python.exe \
+         "$HOME"/.dsh/dsh-runtimes/*/dependencies/python/bin/python3; do
+  if [ -x "$c" ]; then
+    exec "$c" "$@"
+  fi
+done
+
+# Last resort: a PATH lookup that rejects the Store stub (it is a 0-byte reparse
+# point and fails a trivial -c round trip).
+if p=$(command -v python3 2>/dev/null); then
+  if "$p" -c 'import sys; sys.stdout.write("ok")' 2>/dev/null | grep -q ok; then
+    exec "$p" "$@"
+  fi
+fi
+
+echo "dsh-ua: cannot locate a working python3. Set UA_PYTHON to an absolute path." >&2
+exit 127

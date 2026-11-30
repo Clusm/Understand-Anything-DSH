@@ -1,3 +1,20 @@
+<!-- fork-notice -->
+> ### Fork — DeepSeek Harness port
+>
+> This repository is a **fork** of
+> [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything)
+> that adds **DeepSeek Harness (DSH)** support.
+>
+> - Install & usage: [`dsh-plugin/README.md`](dsh-plugin/README.md)
+> - What changed and why: [`DSH-ADAPTATION.md`](DSH-ADAPTATION.md)
+> - Provenance: [`NOTICE`](NOTICE)
+>
+> The DSH port is a separate `dsh-plugin/` package that ships the nine upstream
+> skills through an isolated DSH skill provider. Upstream files are otherwise
+> unmodified, and the README below is upstream's own.
+
+---
+
 <h1 align="center">Understand Anything</h1>
 
 <p align="center">
