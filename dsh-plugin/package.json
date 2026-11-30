@@ -11,6 +11,8 @@
     "agents/",
     "bin/",
     "scripts/",
+    "templates/",
+    "test/",
     "cordis.patch.yml",
     "README.md"
   ],
@@ -22,7 +24,9 @@
   "scripts": {
     "build:skills": "node scripts/build-skills.mjs",
     "setup": "node scripts/setup-engine.mjs",
-    "check": "node --check index.mjs && node --check skills.mjs && node --check scripts/build-skills.mjs && node --check scripts/setup-engine.mjs && node --check scripts/ua-env.mjs"
+    "install:profile": "node scripts/install-into-profile.mjs",
+    "test": "node test/apply.smoke.mjs",
+    "check": "node --check index.mjs && node --check skills.mjs && node --check scripts/build-skills.mjs && node --check scripts/setup-engine.mjs && node --check scripts/ua-env.mjs && node --check scripts/install-into-profile.mjs && node --check test/apply.smoke.mjs"
   },
   "peerDependencies": {
     "@deepseek-ai/dsh-skill-filesystem": ">=0.1.2-0"

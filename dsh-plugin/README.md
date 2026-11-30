@@ -41,22 +41,42 @@ Plus the 12 upstream agent definitions, shipped as `agents/*.md` and used as
 #    Idempotent; ~1 minute; needs network for the first pnpm install.
 node dsh-plugin/scripts/setup-engine.mjs
 
-# 2. Register the bundle with a DSH profile
-dsh plugin --profile web add file:./dsh-plugin
+# 2. Register the bundle with a DSH profile (default: desktop)
+node dsh-plugin/scripts/install-into-profile.mjs desktop
 
-# 3. Restart DSH (profile changes apply at boot)
+# 3. DSH hot-reloads the skill catalog on most builds — check whether the nine
+#    understand-* skills already appear. If not, restart DSH.
 ```
 
 Then ask in plain language, e.g. *"use the understand skill to analyze this
 project"*, or invoke the skill by name if your client supports it.
 
-### Verify the engine
+### Why not `dsh plugin add`
+
+`dsh plugin add` forwards to `pnpm add`, which re-resolves the profile's whole
+dependency tree. On a profile carrying 34 bundles, one registry hiccup mid-resolve
+can leave `node_modules` inconsistent. `install-into-profile.mjs` does what the
+loader actually needs — a directory link plus a `dsh.profile.bundles` entry — with
+no network, and it backs up `package.json` before writing:
 
 ```bash
-node dsh-plugin/scripts/setup-engine.mjs        # prints the resolved paths
-node dsh-plugin/scripts/ua-env.mjs              # prints the exports the skills use
-ls understand-anything-plugin/packages/core/dist/index.js
+node dsh-plugin/scripts/install-into-profile.mjs desktop --uninstall  # reversible
 ```
+
+It is idempotent and safe to re-run.
+
+### Verify
+
+```bash
+node dsh-plugin/scripts/setup-engine.mjs        # resolved paths
+node dsh-plugin/scripts/ua-env.mjs              # the exports the skills use
+node dsh-plugin/test/apply.smoke.mjs            # 8 bundle-level checks
+```
+
+In a DSH session the skill catalog should list `understand`, `understand-chat`,
+`understand-dashboard`, `understand-diff`, `understand-domain`,
+`understand-explain`, `understand-figma`, `understand-knowledge`,
+`understand-onboard`.
 
 ## How the adaptation works
 
